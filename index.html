@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sweet Crumbs Bakery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.cdnfonts.com/css/playfair-display" rel="stylesheet">
+                
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Playfair Display', sans-serif;
+                                                
+}
+
+body {
+  background: #fffaf5;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+nav {
+  background: #8b4513;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav h1 {
+  color: #fff;
+}
+
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+nav ul li a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav ul li a:hover {
+  text-decoration: underline;
+}
+
+/* HERO */
+.hero {
+  height: 70vh;
+  background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+  url('https://images.unsplash.com/photo-1509440159598-0249088772ff') center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 1.5s ease;
+}
+
+.hero h2 {
+  font-size: 42px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+/* SECTIONS */
+section {
+  padding: 60px 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+section h2 {
+  text-align: center;
+  color: #8b4513;
+  margin-bottom: 30px;
+}
+
+/* PRODUCTS */
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: slideUp 1s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-card h3 {
+  margin-bottom: 10px;
+}
+
+.price {
+  color: #8b4513;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+/* ABOUT */
+.about p {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+/* CONTACT */
+.contact form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.contact button {
+  padding: 12px;
+  background: #8b4513;
+  color: #fff;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.contact button:hover {
+  background: #6f3610;
+}
+/* TESTIMONIALS */
+.testimonials {
+  background: #fff3e6;
+  padding: 60px 40px;
+}
+
+.testimonial-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.testimonial-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+  animation: slideUp 1s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.testimonial-text {
+  font-style: italic;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+.testimonial-card h4 {
+  color: #8b4513;
+  margin-bottom: 5px;
+}
+
+.stars {
+  color: gold;
+  font-size: 18px;
+}
+
+/* WHATSAPP BUTTON */
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #25d366;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+
+.whatsapp:hover {
+  transform: scale(1.1);
+}
+
+/* FOOTER */
+footer {
+  background: #8b4513;
+  color: #fff;
+  text-align: center;
+  padding: 15px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>Sweet Crumbs</h1>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <div>
+    <h2>Freshly Baked Every Day</h2>
+    <p>Sweet treats made with love</p>
+  </div>
+</div>
+
+<section id="products">
+  <h2>Our Products</h2>
+  <div class="products">
+    <div class="product-card">
+      <h3>Chocolate Cake</h3>
+      <p class="price">₦6,000</p>
+    </div>
+    <div class="product-card">
+      <h3>Vanilla Cupcakes</h3>
+      <p class="price">₦3,500</p>
+    </div>
+    <div class="product-card">
+      <h3>Red Velvet Cake</h3>
+      <p class="price">₦7,000</p>
+    </div>
+    <div class="product-card">
+      <h3>Fresh Bread Loaf</h3>
+      <p class="price">₦1,200</p>
+    </div>
+    <div class="product-card">
+      <h3>Butter Croissant</h3>
+      <p class="price">₦1,500</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2>About Us</h2>
+  <p>
+    Sweet Crumbs Bakery is dedicated to delivering freshly baked cakes,
+    breads, and pastries made from premium ingredients. Every bite is baked
+    with passion and care.
+  </p>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <h2>What Our Customers Say</h2>
+
+  <div class="testimonial-container">
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        “Sweet Crumbs Bakery makes the best cakes I’ve ever tasted.
+        Always fresh, soft, and beautifully decorated.”
+      </p>
+      <h4>— Sarah A.</h4>
+      <span class="stars">★★★★★</span>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        “Their bread is always warm and delicious.
+        Customer service is excellent. Highly recommended!”
+      </p>
+      <h4>— Daniel O.</h4>
+      <span class="stars">★★★★★</span>
+    </div>
+
+    <div class="testimonial-card">
+      <p class="testimonial-text">
+        “I ordered a birthday cake and it was perfect.
+        Everyone loved it. I will definitely order again.”
+      </p>
+      <h4>— Blessing K.</h4>
+      <span class="stars">★★★★☆</span>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="contact" id="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2026 Sweet Crumbs Bakery</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/2348000000000" target="_blank">
+  WhatsApp Us
+</a>
+
+</body>
+</html>
